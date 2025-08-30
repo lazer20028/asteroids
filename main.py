@@ -8,6 +8,7 @@ from asteroidfield import AsteroidField
 updatable = pygame.sprite.Group()
 drawable = pygame.sprite.Group()
 asteroids = pygame.sprite.Group()
+shots = pygame.sprite.Group()
 
 def main():
     pygame.init()
@@ -28,6 +29,9 @@ def main():
 
     asteroid_field = AsteroidField()
 
+    from shot import Shot
+    Shot.containers = (shots, updatable, drawable)
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -39,7 +43,6 @@ def main():
                 print("Game over!")
                 sys.exit() 
         
-
         for obj in drawable:
             obj.draw(screen)
         pygame.display.flip()
